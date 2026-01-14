@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Reloj</string>
+    <string name="settings_title">Configuración</string>
+    <string name="preset_minutes">Minutos preconfigurados</string>
+    <string name="delay_seconds">Segundos de retardo</string>
+    <string name="select_wallpaper">Seleccionar fondo</string>
+    <string name="save">Guardar</string>
+</resources>

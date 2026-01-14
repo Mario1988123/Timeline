@@ -1,0 +1,22 @@
+# Android
+*.apk
+*.aab
+*.dex
+*.class
+
+# Gradle
+.gradle/
+build/
+app/build/
+local.properties
+
+# Android SDK
+android-sdk/
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Logs
+*.log

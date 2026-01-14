@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/settings_background"
+    android:fillViewport="true"
+    tools:context=".SettingsActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Configuración Oculta"
+            android:textSize="28sp"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:layout_marginBottom="32dp" />
+
+        <!-- Preset Minutes -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Minutos preconfigurados"
+            android:textSize="16sp"
+            android:textColor="#AAAAAA"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/presetMinutesInput"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/input_background"
+            android:inputType="number"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:hint="0"
+            android:textColorHint="#666666"
+            android:paddingHorizontal="16dp"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Delay Seconds -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Segundos de retardo (antes de activar)"
+            android:textSize="16sp"
+            android:textColor="#AAAAAA"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/delaySecondsInput"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/input_background"
+            android:inputType="number"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:hint="3"
+            android:textColorHint="#666666"
+            android:paddingHorizontal="16dp"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Wallpaper selection -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Fondo de pantalla"
+            android:textSize="16sp"
+            android:textColor="#AAAAAA"
+            android:layout_marginBottom="8dp" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginBottom="8dp">
+
+            <ImageView
+                android:id="@+id/wallpaperPreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:background="@drawable/input_background" />
+
+            <TextView
+                android:id="@+id/wallpaperPlaceholder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="Toca para seleccionar"
+                android:textColor="#666666"
+                android:textSize="16sp" />
+
+        </FrameLayout>
+
+        <Button
+            android:id="@+id/selectWallpaperBtn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Seleccionar imagen"
+            android:textColor="@color/white"
+            android:backgroundTint="#333333"
+            android:layout_marginBottom="32dp" />
+
+        <!-- Save button -->
+        <Button
+            android:id="@+id/saveBtn"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Guardar y Volver"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:backgroundTint="@color/operator_plus" />
+
+        <!-- Instructions -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="INSTRUCCIONES:\n\n1. Abre la app → pantalla negra con teclado\n2. Pulsa + o - para definir suma/resta\n3. Pulsa un número (0-9)\n4. La hora se ajustará: preconfigurados + número pulsado\n5. Tras los segundos de retardo, aparece el reloj\n\nPara acceder aquí: mantén pulsado 5 segundos en el centro del teclado"
+            android:textColor="#888888"
+            android:textSize="14sp"
+            android:lineSpacingExtra="4dp" />
+
+    </LinearLayout>
+
+</ScrollView>

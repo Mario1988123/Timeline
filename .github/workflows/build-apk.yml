@@ -32,29 +32,36 @@ jobs:
         mkdir -p gradle/wrapper
         curl -L -o gradle/wrapper/gradle-wrapper.jar https://github.com/gradle/gradle/raw/v8.0.0/gradle/wrapper/gradle-wrapper.jar
 
+    - name: Create debug keystore
+      run: |
+        mkdir -p ~/.android
+        keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
     - name: Build Debug APK
       run: ./gradlew assembleDebug --no-daemon
 
-    - name: Build Release APK
+    - name: Build Release APK (signed)
       run: ./gradlew assembleRelease --no-daemon
 
-    - name: Rename APKs
+    - name: Rename and collect APKs
       run: |
         mkdir -p output
-        cp app/build/outputs/apk/debug/app-debug.apk output/MagicLockScreen-debug.apk
-        cp app/build/outputs/apk/release/app-release-unsigned.apk output/MagicLockScreen-release.apk 2>/dev/null || true
+        cp app/build/outputs/apk/debug/app-debug.apk output/MagicTime-debug.apk
+        # Release is now signed, so it will be app-release.apk not unsigned
+        cp app/build/outputs/apk/release/app-release.apk output/MagicTime-release.apk 2>/dev/null || \
+        cp app/build/outputs/apk/release/app-release-unsigned.apk output/MagicTime-release.apk 2>/dev/null || true
 
     - name: Upload Debug APK
       uses: actions/upload-artifact@v4
       with:
-        name: MagicLockScreen-debug
-        path: output/MagicLockScreen-debug.apk
+        name: MagicTime-debug
+        path: output/MagicTime-debug.apk
 
     - name: Upload Release APK
       uses: actions/upload-artifact@v4
       with:
-        name: MagicLockScreen-release
-        path: output/MagicLockScreen-release.apk
+        name: MagicTime-release
+        path: output/MagicTime-release.apk
         if-no-files-found: ignore
 
     - name: Create Release (on tag)
@@ -62,7 +69,7 @@ jobs:
       uses: softprops/action-gh-release@v1
       with:
         files: |
-          output/MagicLockScreen-debug.apk
-          output/MagicLockScreen-release.apk
+          output/MagicTime-debug.apk
+          output/MagicTime-release.apk
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

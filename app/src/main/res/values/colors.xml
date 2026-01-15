@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <color name="key_background">#1A1A1A</color>
+    <color name="key_pressed">#333333</color>
+    <color name="key_text">#FFFFFF</color>
+    <color name="operator_plus">#4CAF50</color>
+    <color name="operator_minus">#F44336</color>
+    <color name="lock_time">#FFFFFF</color>
+    <color name="lock_date">#CCCCCC</color>
+    <color name="settings_background">#121212</color>
+</resources>

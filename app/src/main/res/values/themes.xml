@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.MagicLockScreen" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#1A1A1A</item>
+        <item name="colorPrimaryDark">#000000</item>
+        <item name="colorAccent">#4CAF50</item>
+        <item name="android:windowBackground">@color/black</item>
+    </style>
+
+    <style name="Theme.MagicLockScreen.Fullscreen" parent="Theme.MagicLockScreen">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+
+    <style name="Theme.MagicLockScreen.Settings" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/settings_background</item>
+    </style>
+
+    <style name="KeypadButton" parent="Widget.Material3.Button">
+        <item name="android:textSize">36sp</item>
+        <item name="android:textColor">@color/key_text</item>
+        <item name="android:background">@drawable/key_background</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="OperatorButton" parent="KeypadButton">
+        <item name="android:textSize">42sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+</resources>
